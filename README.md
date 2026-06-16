@@ -62,3 +62,11 @@ app.js     ← UI glue
 ## License
 
 MIT
+
+<!-- sen-publish:links -->
+## Links
+
+- 🌐 Demo: https://sen.ltd/portfolio/unit-converter/
+- 📝 記事: https://qiita.com/sen-ltd/items/4add2a47c3d3a5b785d6
+- 📝 dev.to: https://dev.to/sendotltd/building-a-unit-converter-taught-me-why-temperature-is-special-linear-factors-vs-affine-2m7o
+<!-- /sen-publish:links -->
