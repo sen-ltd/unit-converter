@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unit Converter — 長さ・質量・温度・面積・速度・データ量</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Unit Converter</h1>
+    <p class="sub">長さ・質量・温度・面積・速度・データ量を横断変換。尺貫法・畳・匁にも対応。完全ブラウザ完結。</p>
+  </header>
+
+  <main>
+    <section class="panel">
+      <div class="cat-tabs" id="cat-tabs"></div>
+
+      <div class="converter">
+        <div class="side">
+          <input type="number" id="from-value" value="1" step="any">
+          <select id="from-unit"></select>
+        </div>
+        <button id="swap" type="button" title="入れ替え">⇄</button>
+        <div class="side">
+          <input type="text" id="to-value" readonly>
+          <select id="to-unit"></select>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>全単位への変換</h2>
+      <table class="all-table"><tbody id="all-rows"></tbody></table>
+    </section>
+
+    <section class="about">
+      <h2>変換エンジンの設計</h2>
+      <p>
+        <strong>線形単位</strong>（長さ・質量・面積・速度・データ量）は、各単位を
+        「<strong>基準単位への係数</strong>」1 つで表します。例: 長さの基準は m で、
+        km = 1000、in = 0.0254。変換は <code>値 × from係数 ÷ to係数</code> で
+        基準単位を経由する 1 本道。N×N の変換表は要りません。
+      </p>
+      <p>
+        <strong>温度だけは別扱い</strong>。摂氏・華氏・ケルビンは
+        <code>y = a·x + b</code> の<strong>アフィン変換</strong>で、0°C は 0°F ではありません
+        (32°F)。なので温度カテゴリだけは係数ではなく <code>toBase / fromBase</code>
+        関数を各単位に持たせています。この特例処理がエンジンの肝です。
+      </p>
+      <p class="dim">
+        尺・里・坪・畳・匁・貫など日本の伝統単位、KB (10³) と KiB (2¹⁰) の区別にも対応。
+        計算ロジックは Node テスト 40 個でカバー。
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <div><a href="https://github.com/sen-ltd/unit-converter" target="_blank" rel="noopener">GitHub</a></div>
+    <div class="brand">made by <a href="https://sen.ltd/" target="_blank" rel="noopener">SEN 合同会社</a></div>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
